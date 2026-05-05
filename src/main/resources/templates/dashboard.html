@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+    <header th:replace="~{fragments :: header}"></header>
+    
+    <main class="container">
+        <div class="dashboard-header">
+            <div>
+                <h2 class="text-primary text-title" style="font-size: 2.5rem;">Dashboard</h2>
+                <p class="text-secondary" style="font-size: 1.1rem;">Welcome back, <span th:text="${user.fullName}" style="font-weight: 600; color: var(--md-sys-color-on-background);"></span>!</p>
+            </div>
+            <div th:if="${user.role == 'ROLE_EMPLOYER'}">
+                <a th:href="@{/jobs/new}" class="btn">
+                    <span style="margin-right: 8px; font-weight: bold;">+</span> Post a New Job
+                </a>
+            </div>
+            <div th:if="${user.role == 'ROLE_STUDENT'}">
+                <a th:href="@{/jobs}" class="btn">Find Jobs</a>
+            </div>
+        </div>
+
+        <div class="card tonal mb-32">
+            <h3 class="text-title" style="margin-bottom: 24px;">Your Profile</h3>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                <div class="info-pair">
+                    <span class="label">Role</span>
+                    <div><span class="value badge chip" th:text="${user.role == 'ROLE_EMPLOYER' ? 'Employer' : 'Student'}"></span></div>
+                </div>
+                <div class="info-pair">
+                    <span class="label">Email</span>
+                    <span class="value" th:text="${user.email}"></span>
+                </div>
+                
+                <div th:if="${user.role == 'ROLE_EMPLOYER'}" class="info-pair">
+                    <span class="label">Organization</span>
+                    <span class="value" th:text="${user.organizationName}"></span>
+                </div>
+                
+                <div th:if="${user.role == 'ROLE_STUDENT'}" class="info-pair" style="grid-column: 1 / -1;">
+                    <span class="label">Qualifications</span>
+                    <span class="value" style="white-space: pre-line;" th:text="${user.qualifications}"></span>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${user.role == 'ROLE_EMPLOYER'}">
+            <h3 class="text-title mb-32">Your Posted Jobs</h3>
+            <div th:if="${#lists.isEmpty(user.jobs)}">
+                <div class="card" style="text-align: center; padding: 48px;">
+                    <p class="text-secondary">You haven't posted any jobs yet.</p>
+                </div>
+            </div>
+            <div class="grid">
+                <div class="card elevated" th:each="job : ${user.jobs}" style="display: flex; flex-direction: column;">
+                    <h4 class="text-title text-primary" th:text="${job.title}"></h4>
+                    <div style="margin-bottom: 16px;">
+                        <span class="badge chip" th:text="${job.category}"></span>
+                        <span class="text-secondary" style="font-size: 14px; margin-left: 8px;" th:text="${job.location}"></span>
+                    </div>
+                    <div class="info-pair" style="margin-top: auto;">
+                        <span class="label">Salary</span>
+                        <span class="value" th:text="${job.salary}"></span>
+                    </div>
+                    <div class="mt-16 flex-row">
+                        <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-secondary">View Details</a>
+                        <a th:href="@{/jobs/{id}/applicants(id=${job.id})}" class="btn btn-tonal">
+                            Applicants <span class="badge" style="background-color: var(--md-sys-color-primary); color: white; margin-left: 8px; padding: 2px 6px;" th:text="${#lists.size(job.applications)}"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${user.role == 'ROLE_STUDENT'}">
+            <h3 class="text-title mb-32">Quick Actions</h3>
+            <div class="grid">
+                <div class="card elevated" style="text-align: center; padding: 32px;">
+                    <h4 class="text-title text-primary">Applications</h4>
+                    <p class="text-secondary">Track the status of your applications.</p>
+                    <a th:href="@{/applications}" class="btn mt-16">View My Applications</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

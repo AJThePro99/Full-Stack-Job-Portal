@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My Applications')}"></head>
+<body>
+    <header th:replace="~{fragments :: header}"></header>
+    
+    <main class="container">
+        <h2 style="color: var(--primary-color);">My Applications</h2>
+        
+        <div class="card">
+            <div th:if="${#lists.isEmpty(applications)}">
+                <p>You haven't applied to any jobs yet. <a th:href="@{/jobs}" style="color: var(--primary-color); font-weight: bold;">Browse jobs here</a>.</p>
+            </div>
+            
+            <table th:if="${not #lists.isEmpty(applications)}">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="app : ${applications}">
+                        <td th:text="${app.job.title}" style="font-weight: 500;"></td>
+                        <td th:text="${app.job.employer.organizationName}"></td>
+                        <td th:text="${app.job.location}"></td>
+                        <td>
+                            <span th:class="'badge ' + ${app.status}" th:text="${app.status}"></span>
+                        </td>
+                        <td>
+                            <a th:href="@{/jobs/{id}(id=${app.job.id})}" class="btn btn-secondary" style="padding: 4px 8px; font-size: 12px; border: 1px solid var(--primary-color);">View Job</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

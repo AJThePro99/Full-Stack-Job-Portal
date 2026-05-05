@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home - Job Portal')}"></head>
+<body>
+    <header th:replace="~{fragments :: header}"></header>
+    
+    <main class="container">
+        <div style="text-align: center; margin-top: 80px; margin-bottom: 80px;">
+            <div class="badge chip" style="margin-bottom: 24px; padding: 8px 16px;">✨ The new way to find work</div>
+            <h1 class="text-headline" style="font-size: 4rem; color: var(--md-sys-color-primary); line-height: 1.2;">Find your next <br>dream job today.</h1>
+            <p style="font-size: 1.2rem; color: var(--md-sys-color-on-surface-variant); margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Connect with top employers or find the best talent. Our platform makes it easier than ever to build your career.
+            </p>
+            <div class="flex-row" style="justify-content: center; gap: 24px;">
+                <a th:href="@{/register}" class="btn" style="font-size: 1.1rem; padding: 16px 32px;">Get Started</a>
+                <a th:href="@{/jobs}" class="btn btn-secondary" style="font-size: 1.1rem; padding: 16px 32px;">Browse Jobs</a>
+            </div>
+        </div>
+        
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 64px;">
+            <div class="card tonal" style="text-align: center; padding: 48px 24px; max-width: 400px; flex: 1 1 300px;">
+                <h3 class="text-title">For Students</h3>
+                <p>Build your profile, highlight your skills, and apply to top companies with just one click.</p>
+            </div>
+            <div class="card tonal" style="text-align: center; padding: 48px 24px; max-width: 400px; flex: 1 1 300px;">
+                <h3 class="text-title">For Employers</h3>
+                <p>Post job openings, review applicant qualifications, and seamlessly shortlist the best candidates.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

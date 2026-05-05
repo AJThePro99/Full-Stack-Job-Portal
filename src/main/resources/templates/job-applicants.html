@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Applicants')}"></head>
+<body>
+    <header th:replace="~{fragments :: header}"></header>
+    
+    <main class="container">
+        <h2 style="color: var(--primary-color);">Applicants for: <span th:text="${job.title}" style="color: var(--text-primary);"></span></h2>
+        
+        <div class="card">
+            <div th:if="${#lists.isEmpty(applicants)}">
+                <p>No applicants yet.</p>
+            </div>
+            
+            <table th:if="${not #lists.isEmpty(applicants)}">
+                <thead>
+                    <tr>
+                        <th>Applicant Name</th>
+                        <th>Email</th>
+                        <th>Qualifications</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="app : ${applicants}">
+                        <td th:text="${app.student.fullName}" style="font-weight: 500;"></td>
+                        <td><a th:href="'mailto:' + ${app.student.email}" th:text="${app.student.email}" style="color: var(--primary-color);"></a></td>
+                        <td style="max-width: 300px; white-space: pre-line;" th:text="${app.student.qualifications}"></td>
+                        <td>
+                            <span th:class="'badge ' + ${app.status}" th:text="${app.status}"></span>
+                        </td>
+                        <td>
+                            <div th:if="${app.status == 'APPLIED'}">
+                                <form th:action="@{/applications/{id}/status(id=${app.id})}" method="post" style="display:inline;">
+                                    <input type="hidden" name="status" value="SHORTLISTED" />
+                                    <button type="submit" class="btn" style="padding: 4px 8px; font-size: 12px; background-color: #4caf50;">Shortlist</button>
+                                </form>
+                                <form th:action="@{/applications/{id}/status(id=${app.id})}" method="post" style="display:inline;">
+                                    <input type="hidden" name="status" value="REJECTED" />
+                                    <button type="submit" class="btn btn-secondary" style="padding: 4px 8px; font-size: 12px; color: var(--error-color);">Reject</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

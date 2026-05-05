@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Job Details')}"></head>
+<body>
+    <header th:replace="~{fragments :: header}"></header>
+    
+    <main class="container">
+        <div th:if="${job == null}">
+            <p>Job not found.</p>
+        </div>
+        
+        <div th:if="${job != null}" class="card">
+            <h2 th:text="${job.title}" style="margin-top: 0; color: var(--primary-color);"></h2>
+            <h4 style="color: var(--text-secondary); font-size: 1.1rem; margin-top: 8px;" th:text="${job.employer.organizationName}"></h4>
+            
+            <div style="margin: 24px 0; display: flex; gap: 24px; flex-wrap: wrap;">
+                <div>
+                    <strong>Category:</strong> <span th:text="${job.category}"></span>
+                </div>
+                <div>
+                    <strong>Location:</strong> <span th:text="${job.location}"></span>
+                </div>
+                <div>
+                    <strong>Salary:</strong> <span th:text="${job.salary}"></span>
+                </div>
+                <div>
+                    <strong>Skills Required:</strong> <span th:text="${job.skillsRequired}"></span>
+                </div>
+            </div>
+            
+            <h3 style="border-bottom: 2px solid var(--primary-light); padding-bottom: 8px; color: var(--primary-dark);">Job Description</h3>
+            <p style="white-space: pre-line; line-height: 1.6;" th:text="${job.description}"></p>
+            
+            <div style="margin-top: 32px;" sec:authorize="hasRole('STUDENT')">
+                <div th:if="${hasApplied}">
+                    <button type="button" class="btn" style="font-size: 1.1rem; padding: 12px 32px; background-color: var(--md-sys-color-surface-variant); color: var(--md-sys-color-on-surface-variant); box-shadow: none; cursor: not-allowed;" disabled>Applied Already</button>
+                </div>
+                <div th:unless="${hasApplied}">
+                    <form th:action="@{/jobs/{id}/apply(id=${job.id})}" method="post">
+                        <button type="submit" class="btn" style="font-size: 1.1rem; padding: 12px 32px;">Apply Now</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div style="margin-top: 32px;" sec:authorize="hasRole('EMPLOYER')">
+                <a th:href="@{/jobs/{id}/applicants(id=${job.id})}" class="btn">View Applicants</a>
+            </div>
+            
+            <div style="margin-top: 32px;" sec:authorize="!isAuthenticated()">
+                <p>Please <a th:href="@{/login}" style="color: var(--primary-color); font-weight: bold;">log in</a> as a Student to apply.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Register')}"></head>
+<body>
+    <header th:replace="~{fragments :: header}"></header>
+    
+    <main class="container">
+        <div class="card" style="max-width: 500px; margin: 48px auto;">
+            <h2 style="margin-top: 0; color: var(--primary-color);">Create an Account</h2>
+            <form th:action="@{/register}" th:object="${user}" method="post">
+                <div class="form-group">
+                    <label for="role">I am a...</label>
+                    <select id="role" th:field="*{role}" onchange="toggleFields()" required>
+                        <option value="STUDENT">Student (Job Seeker)</option>
+                        <option value="EMPLOYER">Employer</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" th:field="*{username}" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" th:field="*{password}" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" th:field="*{fullName}" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" th:field="*{email}" required />
+                </div>
+                
+                <div id="student-fields">
+                    <div class="form-group">
+                        <label for="qualifications">Qualifications & Skills</label>
+                        <textarea id="qualifications" th:field="*{qualifications}" rows="4" placeholder="List your education, skills, and experience..."></textarea>
+                    </div>
+                </div>
+                
+                <div id="employer-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="organizationName">Organization Name</label>
+                        <input type="text" id="organizationName" th:field="*{organizationName}" />
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; margin-top: 16px;">Register</button>
+            </form>
+            <p style="text-align: center; margin-top: 16px; font-size: 14px;">
+                Already have an account? <a th:href="@{/login}" style="color: var(--primary-color); font-weight: bold;">Log in</a>.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function toggleFields() {
+            var role = document.getElementById("role").value;
+            if (role === "STUDENT") {
+                document.getElementById("student-fields").style.display = "block";
+                document.getElementById("employer-fields").style.display = "none";
+            } else {
+                document.getElementById("student-fields").style.display = "none";
+                document.getElementById("employer-fields").style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
